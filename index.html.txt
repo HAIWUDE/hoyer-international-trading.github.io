@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOYER INTERNATIONAL TRADING CO.,LIMITED</title>
+    <!-- 引入图标库增强视觉效果 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background-color: #1a237e;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffc107;
+        }
+
+        /* 移动端菜单按钮 */
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 首页横幅 */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1048/1920/1080') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #1a237e;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #ffb300;
+            transform: translateY(-3px);
+        }
+
+        /* 公司简介 */
+        .about {
+            padding: 5rem 5%;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1a237e;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #ffc107;
+            margin: 1rem auto 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 产品展示 */
+        .products {
+            padding: 5rem 5%;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: #1a237e;
+            margin-bottom: 1rem;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 联系我们 */
+        .contact {
+            padding: 5rem 5%;
+            background-color: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #1a237e;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            color: #ffc107;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #1a237e;
+            color: white;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: #ffc107;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #ddd;
+            margin-bottom: 1rem;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334195;
+            margin-top: 2rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                width: 250px;
+                background-color: #1a237e;
+                flex-direction: column;
+                padding: 5rem 2rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .hero {
+                height: 70vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">HOYER TRADING</a>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">公司简介</a></li>
+                <li><a href="#products">产品展示</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <div class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页横幅 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>HOYER INTERNATIONAL TRADING CO.,LIMITED</h1>
+            <p>专业的工程机械设备进出口服务商，提供高品质的挖掘机、压路机、装载机等工程机械设备，覆盖全球多个国家和地区。</p>
+            <a href="#products" class="btn">查看产品</a>
+        </div>
+    </section>
+
+    <!-- 公司简介 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">公司简介</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>HOYER INTERNATIONAL TRADING CO.,LIMITED 是一家专注于工程机械设备进出口的专业贸易公司，致力于为全球客户提供高品质、高性价比的工程机械设备。</p>
+                    <p>我们的核心产品包括挖掘机、压路机、装载机等各类工程机械设备，所有产品均经过严格的质量检测，确保满足国际标准和客户的使用需求。</p>
+                    <p>凭借丰富的行业经验、专业的团队和完善的售后服务体系，我们已与全球多个国家和地区的客户建立了长期稳定的合作关系，赢得了客户的广泛认可和信赖。</p>
+                    <a href="#contact" class="btn">联系我们</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://picsum.photos/id/1071/800/600" alt="公司办公环境">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示 -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">产品展示</h2>
+            <div class="product-grid">
+                <!-- 挖掘机 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/id/1031/800/600" alt="挖掘机">
+                    </div>
+                    <div class="product-info">
+                        <h3>挖掘机</h3>
+                        <p>高性能挖掘机，适用于土方工程、矿山开采、建筑施工等多种场景，动力强劲，操作灵活，油耗低，故障率小。</p>
+                        <a href="#contact" class="btn">询价</a>
+                    </div>
+                </div>
+
+                <!-- 压路机 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/id/1039/800/600" alt="压路机">
+                    </div>
+                    <div class="product-info">
+                        <h3>压路机</h3>
+                        <p>重型压路机，适用于道路建设、场地平整等工程，压实效果好，作业效率高，操作稳定，维护方便。</p>
+                        <a href="#contact" class="btn">询价</a>
+                    </div>
+                </div>
+
+                <!-- 装载机 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/id/1043/800/600" alt="装载机">
+                    </div>
+                    <div class="product-info">
+                        <h3>装载机</h3>
+                        <p>多功能装载机，适用于物料装卸、场地清理、工程建设等场景，承载能力强，机动性好，适用范围广。</p>
+                        <a href="#contact" class="btn">询价</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>联系方式</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>地址：请替换为公司实际地址</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>电话：请替换为公司联系电话</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>邮箱：请替换为公司联系邮箱</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span>网址：www.hoyertrading.com</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" placeholder="请输入您的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">主题</label>
+                            <input type="text" id="subject" placeholder="请输入咨询主题" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">留言内容</label>
+                            <textarea id="message" placeholder="请输入您的咨询内容" required></textarea>
+                        </div>
+                        <button type="button" class="btn" onclick="submitForm()">提交留言</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>关于我们</h3>
+                    <p>HOYER INTERNATIONAL TRADING CO.,LIMITED 专注于工程机械设备进出口业务，为全球客户提供优质的产品和服务。</p>
+                </div>
+                <div class="footer-col">
+                    <h3>产品中心</h3>
+                    <a href="#products">挖掘机</a>
+                    <a href="#products">压路机</a>
+                    <a href="#products">装载机</a>
+                </div>
+                <div class="footer-col">
+                    <h3>快速链接</h3>
+                    <a href="#home">首页</a>
+                    <a href="#about">公司简介</a>
+                    <a href="#contact">联系我们</a>
+                </div>
+                <div class="footer-col">
+                    <h3>联系方式</h3>
+                    <p><i class="fas fa-phone"></i> 请替换为公司联系电话</p>
+                    <p><i class="fas fa-envelope"></i> 请替换为公司联系邮箱</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HOYER INTERNATIONAL TRADING CO.,LIMITED. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // 切换菜单图标
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                // 关闭移动端菜单
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 表单提交
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !subject || !message) {
+                alert('请填写完整的表单信息！');
+                return;
+            }
+
+            // 模拟表单提交
+            alert(`感谢您的留言，${name}！我们会尽快通过 ${email} 与您联系。`);
+            document.getElementById('contactForm').reset();
+        }
+
+        // 页面滚动时导航栏样式变化
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = '#151c6a';
+                header.style.padding = '0.8rem 5%';
+            } else {
+                header.style.backgroundColor = '#1a237e';
+                header.style.padding = '1rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
